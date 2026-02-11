@@ -68,7 +68,6 @@ public static class IntersectionMath
 
         if (t < 0) return -1f;
 
-        // We must calculate the curved hit position
         Vector3 hitPos = origin + dir * t + 0.5f * acc * t * t;
         
         if (CheckBarycentric(hitPos, tri)) return t;

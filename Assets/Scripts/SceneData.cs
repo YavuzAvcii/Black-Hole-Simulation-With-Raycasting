@@ -29,7 +29,7 @@ public class SceneData
     public List<TracingObject> Objects = new List<TracingObject>();
     public List<RayLight> Lights = new List<RayLight>();
 
-    // Parses Unity GameObjects into our TracingObjects
+    // Parses Unity GameObjects into TracingObjects
     public void BuildScene(List<GameObject> unityObjects)
     {
         Objects.Clear();

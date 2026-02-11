@@ -105,12 +105,9 @@ public class RayTracer : MonoBehaviour
             // Vector from Ray Origin to Black Hole
             Vector3 originToHole = blackHolePosition - origin;
             
-            // 2. Project that vector onto the Ray Direction to find the "Closest Approach"
-            // (This tells us where the ray passes the black hole)
             float tClosest = Vector3.Dot(originToHole, direction);
             Vector3 closestPointOnLine = origin + direction * tClosest;
             
-            // Calculate Pull Direction: From the Ray -> Towards the Hole
             Vector3 pullVector = blackHolePosition - closestPointOnLine;
             
             // If ray goes straight through the center, pull is zero
@@ -123,8 +120,6 @@ public class RayTracer : MonoBehaviour
         foreach (var obj in _sceneData.Objects)
         {
             // Optimization: Box Check 
-            // (Note: We still use the linear box check for speed. 
-            // Extreme curves might miss the box but hit the object, but this is acceptable for homework)
             if (!enableBlackHole)
             {
                 if (!obj.bounds.IntersectRay(ray)) continue;
